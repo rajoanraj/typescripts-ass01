@@ -1,8 +1,11 @@
 
-function multiplyValue(value: number, multiplier?: number): number {
-    return value * (multiplier || 1);
-}
-
+const multiplyValue = (value: number, multiplier?: number): number => {
+  if (multiplier !== undefined) {
+    return value * multiplier;
+  } else {
+    return value * 2;
+  }
+};
 
 function processInput(value: string | number | boolean): string | number {
     if (typeof value === "string") {
@@ -85,38 +88,36 @@ const courses: Course[] = [
 export {};
 
 
+const pluckValues = <T, K extends keyof T>(item: T[], key: K): T[K][] => {
+  return item.map((singleItem) => singleItem[key]);
+};
+
+
 class Employee {
-    protected name: string;
-    private baseSalary: number;
+  protected name: string;
+  private baseSalary: number;
 
-    constructor(name: string, baseSalary: number) {
-        this.name = name;
-        this.baseSalary = baseSalary;
-    }
+  constructor(name: string, baseSalary: number) {
+    this.name = name;
+    this.baseSalary = baseSalary;
+  }
 
-    getDetails(): string {
-        return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
-    }
+  getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
+  }
 }
 
 class Manager extends Employee {
-    private department: string;
+  private department: string;
 
-    constructor(name: string, baseSalary: number, department: string) {
-        super(name, baseSalary);
-        this.department = department;
-    }
-
-    get RoleInfo(): string {
-        return `Manager of ${this.department}: ${this.name}`;
-    }
+  constructor(name: string, baseSalary: number, department: string) {
+    super(name, baseSalary);
+    this.department = department;
+  }
+  getRoleInfo(): string {
+    return `Manager of ${this.department}: ${this.name}`;
+  }
 }
-
-const manager = new Manager("Alice", 50000, "Engineering");
-
-
-export {};
-
 
 function validateAgeAsync(age: number): Promise<string> {
     return new Promise((resolve, reject) => {
